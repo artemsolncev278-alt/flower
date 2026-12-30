@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Спасибо тебе за этот год</title>
+<meta name="claude:search" content="Анимированный цветок-открытка с благодарностью за прошедший год. Внутри цветка переливаются слова «спасибо тебе за этот год» на разных языках; нажатие меняет язык. Ночной фон, розово-золотые лепестки, летящие искры.">
+<style>
+:root{color-scheme:dark;--bg:#14102b;--ink:#fff4ec;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 45%,#3b1f55,var(--bg) 70%);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:Georgia,"Noto Serif",serif;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg{width:min(100vw,96vh);height:auto;touch-action:manipulation}
+.petal{transform-box:view-box;transform-origin:0 0;animation:bloom 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bloom{from{transform:rotate(0) scale(0)}to{transform:rotate(var(--a)) scale(1)}}
+#flower{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.035)}}
+text{text-anchor:middle;transition:opacity .6s}
+.spark{position:fixed;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px #ffd98a;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-105vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<svg viewBox="-200 -200 400 400" role="img" aria-label="Цветок со словами благодарности">
+<defs>
+<radialGradient id="p1" cx="0" cy="0" r="190" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#ffb3c6"/><stop offset="1" stop-color="#c2367a"/></radialGradient>
+<radialGradient id="p2" cx="0" cy="0" r="160" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#ffe0c2"/><stop offset="1" stop-color="#ff7096"/></radialGradient>
+<linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="-100" x2="100" spreadMethod="reflect">
+<stop offset="0" stop-color="#fff4ec"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#ff9ecb"/>
+<animate attributeName="x1" values="-100;300" dur="4s" repeatCount="indefinite"/>
+<animate attributeName="x2" values="100;500" dur="4s" repeatCount="indefinite"/>
+</linearGradient>
+</defs>
+<g id="flower">
+<g id="petals"></g>
+<circle r="112" fill="#27133f" stroke="#ffd166" stroke-width="3"/>
+<g id="words" fill="url(#shine)" direction="ltr">
+<text id="l1" y="-14" font-size="28"></text>
+<text id="l2" y="24" font-size="28"></text>
+<text id="lang" y="70" font-size="12" fill="#c9b6e4"></text>
+</g>
+</g>
+</svg>
+<script>
+const T=[
+["Спасибо тебе","за этот год","русский"],
+["Thank you","for this year","английский"],
+["Merci pour","cette année","французский"],
+["Gracias por","este año","испанский"],
+["Danke dir für","dieses Jahr","немецкий"],
+["Grazie per","quest’anno","итальянский"],
+["Obrigado por","este ano","португальский"],
+["Дякую тобі","за цей рік","украинский"],
+["Дзякуй табе","за гэты год","белорусский"],
+["Dziękuję Ci","za ten rok","польский"],
+["Děkuji ti","za tento rok","чешский"],
+["Хвала ти","за ову годину","сербский"],
+["Bedankt voor","dit jaar","нидерландский"],
+["Tack för","det här året","шведский"],
+["Kiitos sinulle","tästä vuodesta","финский"],
+["Bu yıl için","teşekkür ederim","турецкий"],
+["Осы жыл үшін","саған рахмет","казахский"],
+["Bu yil uchun","senga rahmat","узбекский"],
+["Σε ευχαριστώ","για αυτή τη χρονιά","греческий"],
+["这一年","谢谢你","китайский"],
+["この一年","ありがとう","японский"],
+["올 한 해","고마워","корейский"],
+["شكرًا لك","على هذا العام","арабский"],
+["תודה לך","על השנה הזאת","иврит"],
+["इस साल के लिए","धन्यवाद","хинди"],
+["Cảm ơn bạn","vì năm nay","вьетнамский"],
+["ขอบคุณ","สำหรับปีนี้","тайский"],
+["Asante kwa","mwaka huu","суахили"]];
+const P=document.getElementById('petals'),NS='http://www.w3.org/2000/svg';
+[[12,190,44,'url(#p1)',0],[12,162,36,'url(#p2)',15]].forEach(([n,len,w,f,off],r)=>{
+for(let i=0;i<n;i++){const p=document.createElementNS(NS,'path');
+p.setAttribute('d',`M0 0C${w} ${-len*.35} ${w*1.2} ${-len*.8} 0 ${-len}C${-w*1.2} ${-len*.8} ${-w} ${-len*.35} 0 0Z`);
+p.setAttribute('fill',f);p.setAttribute('stroke','#ffe3ee');p.setAttribute('stroke-opacity','.45');p.setAttribute('class','petal');
+p.style.setProperty('--a',(i*360/n+off)+'deg');p.style.animationDelay=(r*.4+i*.05)+'s';P.appendChild(p)}});
+const els=['l1','l2','lang'].map(id=>document.getElementById(id));
+let i=0,timer;
+function show(){els.forEach((e,k)=>{e.textContent=T[i][k];if(k<2){e.style.fontSize='28px';const w=e.getComputedTextLength();if(w>195)e.style.fontSize=28*195/w+'px'}e.style.opacity=1})}
+function next(){els.forEach(e=>e.style.opacity=0);setTimeout(()=>{i=(i+1)%T.length;show()},600);clearTimeout(timer);timer=setTimeout(next,i===T.length-1?3000:2800)}
+show();timer=setTimeout(next,4500);
+addEventListener('click',next);
+for(let k=0;k<30;k++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'vw';s.style.animationDuration=7+Math.random()*9+'s';s.style.animationDelay=-Math.random()*14+'s';document.body.appendChild(s)}
+</script>
+</body>
+</html>
